@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En Progreso... - ¿Qué tan tester eres?</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/quiz.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <div class="scanlines"></div>
+        
+        <header id="quiz-header" class="retro-header">
+            <div id="timer-container">
+                <span class="icon">⏱️</span>
+                <span id="timer">--:--</span>
+            </div>
+            <h1 class="glitch" data-text="¡A testear!">¡A testear!</h1>
+            <div id="progress-container">
+                <span id="progress-text">0/0</span>
+                <progress id="progress-bar" value="0" max="100"></progress>
+            </div>
+        </header>
+
+        <main id="quiz-main" class="retro-main">
+            <section id="help-summary" class="help-summary-card">
+                <h2 class="help-summary-title">Ayudas y penalización</h2>
+                <p><span id="summary-hints-used">0</span> pistas usadas</p>
+                <p><span id="summary-fifty-used">0</span> ayudas 50/50 usadas</p>
+                <p>Penalización estimada: <span id="summary-penalty">0.0</span> puntos</p>
+                <p>Nota máxima posible ahora: <span id="summary-max-grade">5.0</span> / 5</p>
+            </section>
+
+            <div id="questions-container">
+                <!-- Las preguntas se cargarán aquí dinámicamente -->
+            </div>
+
+            <div id="quiz-navigation">
+                <button id="hint-btn" class="retro-button secondary">Usar Pista (1)</button>
+                <button id="submit-quiz-btn" class="retro-button primary">Enviar Quiz</button>
+            </div>
+        </main>
+
+        <!-- Modal de Confirmación -->
+        <div id="confirm-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <h2 class="glitch" data-text="¿Estás seguro?">¿Estás seguro?</h2>
+                <p>Una vez enviado, no podrás cambiar tus respuestas.</p>
+                <p id="submit-penalty-info" class="submit-penalty-info"></p>
+                <div class="modal-actions">
+                    <button id="confirm-submit-btn" class="retro-button primary">Sí, enviar</button>
+                    <button id="cancel-submit-btn" class="retro-button secondary">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Pista -->
+        <div id="hint-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <h2 class="glitch" data-text="Pista de la pregunta">Pista de la pregunta</h2>
+                <p id="hint-text-content">Recuerda que las pruebas unitarias validan partes pequeñas y aisladas del sistema.</p>
+                <div class="modal-actions">
+                    <button id="close-hint-btn" class="retro-button primary">Entendido</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de confirmación de ayuda (Pista / 50/50) -->
+        <div id="help-confirm-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <h2 class="glitch" data-text="Atención">Atención</h2>
+                <p id="help-confirm-message-main"></p>
+                <p id="help-confirm-message-detail" class="help-confirm-detail"></p>
+                <div class="modal-actions">
+                    <button id="help-confirm-accept-btn" class="retro-button primary">Usar ayuda</button>
+                    <button id="help-confirm-cancel-btn" class="retro-button secondary">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificaciones Toast -->
+        <div id="toast-container"></div>
+    </div>
+
+        <script type="module" src="./scripts/quiz.js"></script>
+</body>
+</html>

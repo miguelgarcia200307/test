@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué tan tester eres? - Quiz Interactivo</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Pantalla de Bienvenida -->
+        <section id="welcome-screen" class="screen active">
+            <div class="scanlines"></div>
+            <header class="retro-header">
+                <h1 class="glitch" data-text="¿Qué tan tester eres?">¿Qué tan tester eres?</h1>
+            </header>
+            <main class="retro-main">
+                <p class="quiz-description">Demuestra tus conocimientos en el universo del testing de software. Prepárate para un desafío que pondrá a prueba tu instinto QA.</p>
+                <div class="instructions">
+                    <h2><span class="icon">📜</span>Instrucciones:</h2>
+                    <ul>
+                        <li><span class="bullet">></span> Solo se permite <strong>un intento</strong> por número de documento.</li>
+                        <li><span class="bullet">></span> Los resultados se revelarán al finalizar el tiempo global del quiz.</li>
+                        <li><span class="bullet">></span> ¡Concéntrate y que la fuerza del bug te acompañe!</li>
+                    </ul>
+                </div>
+                <button id="enter-quiz-btn" class="retro-button primary">Entrar al Quiz</button>
+            </main>
+        </section>
+
+        <!-- Formulario de Ingreso -->
+        <section id="register-screen" class="screen">
+            <div class="scanlines"></div>
+            <header class="retro-header">
+                <h1 class="glitch" data-text="Registro de Participante">Registro de Participante</h1>
+            </header>
+            <main class="retro-main">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="full-name">Nombre Completo:</label>
+                        <input type="text" id="full-name" name="full-name" required minlength="3" placeholder="Ej: Ada Lovelace">
+                    </div>
+                    <div class="form-group">
+                        <label for="document-number">Número de Documento:</label>
+                        <input type="text" id="document-number" name="document-number" required placeholder="Ej: 123456789">
+                    </div>
+                    <button type="submit" class="retro-button primary">Registrarme y Esperar</button>
+                    <button id="back-to-welcome-btn" type="button" class="retro-button secondary">Volver</button>
+                </form>
+            </main>
+        </section>
+
+        <!-- Pantalla de Espera -->
+        <section id="waiting-screen" class="screen">
+            <div class="scanlines"></div>
+            <header class="retro-header">
+                <h1 class="glitch" data-text="Sala de Espera">Sala de Espera</h1>
+            </header>
+            <main class="retro-main">
+                <p>¡Estás registrado, <strong id="waiting-user-name"></strong>!</p>
+                <div class="loader-container">
+                    <div class="loader"></div>
+                    <p id="waiting-message">Esperando que el administrador inicie el quiz...</p>
+                </div>
+                <div class="waiting-messages">
+                    <p>> Preparando el entorno de pruebas...</p>
+                    <p>> Compilando tus nervios...</p>
+                    <p>> Esperando señal del laboratorio QA...</p>
+                </div>
+            </main>
+        </section>
+
+        <!-- Pantalla de Quiz Enviado -->
+        <section id="submitted-screen" class="screen">
+            <div class="scanlines"></div>
+            <header class="retro-header">
+                <h1 class="glitch" data-text="¡Quiz Enviado!">¡Quiz Enviado!</h1>
+            </header>
+            <main class="retro-main">
+                <p>Tu quiz fue enviado correctamente.</p>
+                <p>Tus resultados estarán disponibles cuando termine el tiempo global del quiz y el administrador los publique.</p>
+                <div class="waiting-messages">
+                    <p>> Tus respuestas están siendo inspeccionadas por el laboratorio QA...</p>
+                    <p>> Esperando veredicto del tribunal tester...</p>
+                </div>
+            </main>
+        </section>
+
+        <!-- Pantalla de Resultados -->
+        <section id="results-screen" class="screen">
+            <div class="scanlines"></div>
+            <header class="retro-header">
+                <h1 class="glitch" data-text="Tus Resultados">Tus Resultados</h1>
+            </header>
+            <main id="results-content" class="retro-main">
+                <!-- El contenido de los resultados se generará dinámicamente aquí -->
+            </main>
+        </section>
+
+        <!-- Notificaciones Toast -->
+        <div id="toast-container"></div>
+    </div>
+
+        <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>
