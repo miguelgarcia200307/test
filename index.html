@@ -3,14 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirigiendo...</title>
-    <meta http-equiv="refresh" content="0; url=admin.html">
-    <script>
-        // Redirección rápida por JavaScript como refuerzo
-        window.location.replace('admin.html');
-    </script>
+    <title>Bienvenida - ¿Qué tan tester eres?</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
-    <p>Redirigiendo al panel de administrador...</p>
+    <div id="app-container">
+        <div class="scanlines"></div>
+
+        <!-- Pantalla de bienvenida -->
+        <section id="welcome-screen" class="screen active">
+            <header class="retro-header">
+                <h1 class="glitch" data-text="¿Qué tan tester eres?">¿Qué tan tester eres?</h1>
+            </header>
+            <main class="retro-main">
+                <p class="quiz-description">Bienvenido/a. Prepárate para poner a prueba tus conocimientos.</p>
+                <div class="instructions">
+                    <h2>Instrucciones</h2>
+                    <ul>
+                        <li><span class="bullet">▶</span>Completa tu registro para entrar.</li>
+                        <li><span class="bullet">▶</span>Espera la señal del administrador.</li>
+                        <li><span class="bullet">▶</span>Responde antes de que termine el tiempo.</li>
+                    </ul>
+                </div>
+                <button id="enter-quiz-btn" class="retro-button primary">Entrar al Quiz</button>
+            </main>
+        </section>
+
+        <!-- Pantalla de registro -->
+        <section id="register-screen" class="screen">
+            <header class="retro-header">
+                <h1 class="glitch" data-text="Registro">Registro</h1>
+            </header>
+            <main class="retro-main">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="full-name">Nombre completo</label>
+                        <input type="text" id="full-name" required placeholder="Nombre y apellido">
+                    </div>
+                    <div class="form-group">
+                        <label for="document-number">Documento</label>
+                        <input type="text" id="document-number" required placeholder="Identificación">
+                    </div>
+                    <button type="submit" class="retro-button primary">Registrarme y Esperar</button>
+                    <button type="button" id="back-to-welcome-btn" class="retro-button secondary">Volver</button>
+                </form>
+            </main>
+        </section>
+
+        <!-- Pantalla de espera -->
+        <section id="waiting-screen" class="screen">
+            <header class="retro-header">
+                <h1 class="glitch" data-text="En espera">En espera</h1>
+            </header>
+            <main class="retro-main">
+                <p>Gracias, <span id="waiting-user-name">participante</span>.</p>
+                <div class="waiting-messages">
+                    <p>El quiz iniciará cuando el administrador lo active.</p>
+                    <p>No cierres esta ventana.</p>
+                </div>
+            </main>
+        </section>
+
+        <!-- Pantalla de enviado -->
+        <section id="submitted-screen" class="screen">
+            <header class="retro-header">
+                <h1 class="glitch" data-text="Enviado">Enviado</h1>
+            </header>
+            <main class="retro-main">
+                <p>Tu quiz fue enviado con éxito.</p>
+                <p>Espera los resultados del administrador.</p>
+            </main>
+        </section>
+
+        <!-- Notificaciones Toast -->
+        <div id="toast-container"></div>
+    </div>
+
+    <script type="module" src="./scripts/main.js"></script>
 </body>
 </html>
