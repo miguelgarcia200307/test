@@ -128,7 +128,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const sessionArray = Array.isArray(quiz.quiz_sessions) ? quiz.quiz_sessions : [];
         const session = sessionArray.length > 0 ? sessionArray[0] : {};
-        const linkPublico = `${window.location.origin}/?quiz=${quiz.public_slug}`;
+        const participantUrl = new URL('index.html', window.location.href);
+        participantUrl.searchParams.set('quiz', quiz.public_slug);
+        const linkPublico = participantUrl.toString();
 
         const statusLabels = {
             draft: 'Borrador',
